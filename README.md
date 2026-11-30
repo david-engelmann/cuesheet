@@ -37,6 +37,59 @@ fires-in-turn a message delivered to the person waiting
 evidence tools has message, recorded edit, message, read, run, search
 ```
 
+## Run it
+
+Clone the repository, build it, and list the actions open at the quiet-hours decision point in the committed examples. Only reading and searching are recorded there, and the usage window is outside, so two cues stand on the sheet.
+
+```sh
+git clone https://github.com/david-engelmann/cuesheet.git
+cd cuesheet
+cargo build --quiet
+./target/debug/cuesheet sheet examples/stagehand.catalogue examples/restricted.context
+```
+
+```text
+sheet stagehand quiet-hours
+cue read-file
+fires a file the run needs is not yet in context
+fires-in-turn the file contents in context for the next decision
+evidence tools has read, recorded read, search
+cue search-corpus
+fires the run needs evidence it has not read yet
+fires-in-turn the passages the next decision can cite
+evidence tools has search, recorded read, search
+```
+
+The gaps view for the same pair, `./target/debug/cuesheet gaps examples/stagehand.catalogue examples/restricted.context`, names the five actions left off and the test that blocked each one.
+
+## Scope and boundaries
+
+| cuesheet does | cuesheet does not |
+|---|---|
+| Read the one catalogue file and the one context file it is handed | Read any other file, the environment, or a live harness |
+| List every action whose rule tests all pass, with one evidence line per test | Execute, schedule, or request any action it lists |
+| List every action left off, with each test that blocked it | Rank the actions or pick one for the agent |
+| Treat a fact the context does not record as missing, so a test on it blocks | Guess or default a value the context leaves out |
+| Print the catalogue in the recorded form the parser holds | Rewrite or repair a catalogue or a context |
+| Refuse a malformed or unreadable file with one error line and exit code 2 | Print a partial sheet from a file it refused |
+
+## Related repos
+
+These tools sit beside cuesheet in the same fleet operations group. Each one reads recorded files and works on its own.
+
+- [thirdshift](https://github.com/david-engelmann/thirdshift) runs a stocked backlog of agent tasks through a usage window and writes a morning brief of the run.
+- [odradek](https://github.com/david-engelmann/odradek) reads a recorded cluster snapshot, sorts its entries into proven zombies and suspects with the evidence for each, and plans a quarantine for a proven zombie.
+- [forkdrift](https://github.com/david-engelmann/forkdrift) tells whether two recorded artifacts that state the same interface diverge, and reconciles the divergences over recorded branch states.
+- [muda](https://github.com/david-engelmann/muda) charges reverted diffs, redone tasks, and fix-forwards to the instruction that caused them.
+- [paceghost](https://github.com/david-engelmann/paceghost) reads recorded task runs and field days and prints reports over them.
+- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task and decides the winner from the recorded results.
+
+## Docs
+
+- [How cuesheet works](docs/README.md) covers the catalogue and context formats, how the sheet and the gaps view are decided, the three commands, and the exit codes.
+- [examples/](examples/README.md) lists the committed catalogue and contexts and the output each command prints for them.
+- [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
 ## Install
 
 Cuesheet is a Rust crate that builds from source with cargo.
