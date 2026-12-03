@@ -31,8 +31,11 @@ use crate::pytext::{PyStr, is_negative_number};
 /// One subcommand of the tool.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Cmd {
+    /// Print the sheet of open actions for a catalogue and a context.
     Sheet,
+    /// Print the gaps view of the actions the sheet leaves off.
     Gaps,
+    /// Print the catalogue document, the catalogue in the recorded form the parser holds.
     Catalogue,
 }
 
@@ -72,7 +75,12 @@ pub enum Scan {
     FireHelp(Option<Cmd>),
     /// The invocation assigns cleanly and the command runs on
     /// these slots, one per positional of its subparser.
-    Assigned { cmd: Cmd, slots: Vec<Slot> },
+    Assigned {
+        /// The subcommand the invocation assigned.
+        cmd: Cmd,
+        /// The values the subcommand's positionals received, one slot per positional.
+        slots: Vec<Slot>,
+    },
     /// The scan could not cleanly assign the invocation, and
     /// the arguments go to clap as they stand, except that
     /// the token at the given index, where the walk met an
@@ -80,7 +88,13 @@ pub enum Scan {
     /// by the canonical refused form `--help=<argument>`, so
     /// clap refuses the invocation in its own voice rather
     /// than firing the help the token merely resembles.
-    HandToClap { replacement: Option<(usize, PyStr)> },
+    HandToClap {
+        /// When the walk met an ignored explicit argument refusal, the
+        /// index and the canonical `--help=<argument>` token to splice in
+        /// before clap sees the arguments. None when the arguments go to
+        /// clap unchanged.
+        replacement: Option<(usize, PyStr)>,
+    },
 }
 
 /// Scan one invocation, given without the program name.

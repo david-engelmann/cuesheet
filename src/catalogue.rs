@@ -17,16 +17,24 @@ pub const SET: &str = "set-of";
 /// and with the catalogue document CU-34 prints.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Fact {
+    /// The fact's declared name.
     pub name: String,
+    /// The kind word, `values` for a value fact or `set-of` for a set
+    /// fact, as the catalogue states it.
     pub kind: String,
+    /// The declared options, values or tokens, deduplicated in first
+    /// occurrence order.
     pub options: Vec<String>,
 }
 
 /// One rule test of an action.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct RuleTest {
+    /// The fact this test reads.
     pub fact: String,
+    /// The test word, one of `is`, `is-not`, `has`, or `lacks`.
     pub test: String,
+    /// The value or token the test is checked against.
     pub value: String,
 }
 
@@ -34,9 +42,13 @@ pub struct RuleTest {
 /// occurrence order, and its two text lines.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Action {
+    /// The action's declared name.
     pub name: String,
+    /// The action's distinct rule tests in first occurrence order.
     pub tests: Vec<RuleTest>,
+    /// The fires line, when the action is the right move.
     pub fires: String,
+    /// The fires-in-turn line, what the action produces for the next decision.
     pub fires_in_turn: String,
 }
 
@@ -45,10 +57,17 @@ pub struct Action {
 /// catalogue document prints (CU-33).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Catalogue {
+    /// The harness family this catalogue declares.
     pub harness: String,
+    /// The declared facts, keyed by name.
     pub facts: HashMap<String, Fact>,
+    /// The declared actions, keyed by name.
     pub actions: HashMap<String, Action>,
+    /// The fact names in declaration order, as the catalogue document
+    /// prints them.
     pub fact_order: Vec<String>,
+    /// The action names in declaration order, as the catalogue document
+    /// prints them.
     pub action_order: Vec<String>,
 }
 

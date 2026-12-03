@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" aria-label="cuesheet gaps view of the quiet-hours decision point">
+<title>cuesheet gaps view of the quiet-hours decision point</title>
+<rect width="880" height="344" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="880" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/cuesheet gaps examples/stagehand.catalogue examples/restricted.context</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">gaps stagehand quiet-hours</tspan>
+<tspan x="16" y="72" fill="#e8e8e8">gap ask-human</tspan>
+<tspan x="16" y="92" fill="#e8e8e8">blocked human-present is yes, not recorded</tspan>
+<tspan x="16" y="112" fill="#e8e8e8">gap edit-file</tspan>
+<tspan x="16" y="132" fill="#e8e8e8">blocked tools has edit, recorded read, search</tspan>
+<tspan x="16" y="152" fill="#e8e8e8">blocked last-action is read-file, recorded none</tspan>
+<tspan x="16" y="172" fill="#e8e8e8">gap run-command</tspan>
+<tspan x="16" y="192" fill="#e8e8e8">blocked tools has run, recorded read, search</tspan>
+<tspan x="16" y="212" fill="#e8e8e8">blocked usage-window is inside, recorded outside</tspan>
+<tspan x="16" y="232" fill="#e8e8e8">gap send-update</tspan>
+<tspan x="16" y="252" fill="#e8e8e8">blocked tools has message, recorded read, search</tspan>
+<tspan x="16" y="272" fill="#e8e8e8">gap spawn-helper</tspan>
+<tspan x="16" y="292" fill="#e8e8e8">blocked tools has spawn, recorded read, search</tspan>
+<tspan x="16" y="312" fill="#e8e8e8">blocked usage-window is inside, recorded outside</tspan>
+</text>
+</svg>

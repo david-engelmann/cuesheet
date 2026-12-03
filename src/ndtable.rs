@@ -4,6 +4,8 @@
 //! Python build the oracle runs on, so the table cannot
 //! drift from the grammar it serves.
 
+/// The Unicode decimal digit ranges, category Nd, that the
+/// Python negative number matcher reads its digit class from.
 pub static ND_RANGES: &[(u32, u32)] = &[
     (0x0030, 0x0039),
     (0x0660, 0x0669),
