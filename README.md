@@ -62,6 +62,12 @@ evidence tools has search, recorded read, search
 
 The gaps view for the same pair, `./target/debug/cuesheet gaps examples/stagehand.catalogue examples/restricted.context`, names the five actions left off and the test that blocked each one.
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/cuesheet-quiet-hours-sheet-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/cuesheet-quiet-hours-sheet-light.svg">
+    <img alt="cuesheet sheet of the quiet-hours decision point, captured from the command above" src="docs/media/cuesheet-quiet-hours-sheet-light.svg" width="880">
+</picture>
+
 ## Scope and boundaries
 
 | cuesheet does | cuesheet does not |
@@ -87,6 +93,7 @@ These tools sit beside cuesheet in the same fleet operations group. Each one rea
 ## Docs
 
 - [How cuesheet works](docs/README.md) covers the catalogue and context formats, how the sheet and the gaps view are decided, the three commands, and the exit codes.
+- [docs/media/](docs/media/cuesheet-quiet-hours-sheet-light.svg) holds a captured run of the quiet-hours sheet command shown above.
 - [examples/](examples/README.md) lists the committed catalogue and contexts and the output each command prints for them.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
