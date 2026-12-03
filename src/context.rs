@@ -12,15 +12,21 @@ use crate::pytext::{PyStr, py_split, py_strip};
 /// declared tokens, repetitions absorbed (CU-19).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Recorded {
+    /// A value fact's one recorded value.
     Scalar(String),
+    /// A set fact's recorded tokens, repetitions absorbed.
     Tokens(BTreeSet<String>),
 }
 
 /// A parsed context.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Context {
+    /// The harness family this context records.
     pub harness: String,
+    /// The decision point this context records.
     pub decision_point: String,
+    /// The facts this context records, keyed by name. A fact left out is
+    /// missing.
     pub facts: HashMap<String, Recorded>,
 }
 

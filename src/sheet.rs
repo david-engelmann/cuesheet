@@ -6,16 +6,25 @@ use crate::context::{Context, Recorded};
 /// One available action with its evidence lines.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Cue {
+    /// The action's name.
     pub name: String,
+    /// The action's fires text.
     pub fires: String,
+    /// The action's fires-in-turn text.
     pub fires_in_turn: String,
+    /// One evidence line per test, in catalogue order, naming the fact,
+    /// the test, the tested value, and the recorded value it was checked
+    /// against.
     pub evidence: Vec<String>,
 }
 
 /// One unavailable action with its blocked lines.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Gap {
+    /// The action's name.
     pub name: String,
+    /// One blocked line per test that failed, naming what it was checked
+    /// against, or `not recorded` when the context leaves the fact out.
     pub blocked: Vec<String>,
 }
 
