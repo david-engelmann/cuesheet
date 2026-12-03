@@ -68,6 +68,12 @@ blocked tools has spawn, recorded read, search
 blocked usage-window is inside, recorded outside
 ```
 
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/cuesheet-quiet-hours-gaps-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/cuesheet-quiet-hours-gaps-light.svg">
+    <img alt="cuesheet gaps view of the quiet-hours decision point" src="media/cuesheet-quiet-hours-gaps-light.svg" width="880">
+</picture>
+
 The quiet-hours sheet from the first-run command in the README is also captured here.
 
 <picture>

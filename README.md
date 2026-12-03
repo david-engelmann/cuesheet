@@ -60,12 +60,39 @@ fires-in-turn the passages the next decision can cite
 evidence tools has search, recorded read, search
 ```
 
-The gaps view for the same pair, `./target/debug/cuesheet gaps examples/stagehand.catalogue examples/restricted.context`, names the five actions left off and the test that blocked each one.
-
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/cuesheet-quiet-hours-sheet-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/media/cuesheet-quiet-hours-sheet-light.svg">
     <img alt="cuesheet sheet of the quiet-hours decision point, captured from the command above" src="docs/media/cuesheet-quiet-hours-sheet-light.svg" width="880">
+</picture>
+
+The gaps view for the same pair names the five actions left off and the tests that block them.
+
+```sh
+./target/debug/cuesheet gaps examples/stagehand.catalogue examples/restricted.context
+```
+
+```text
+gaps stagehand quiet-hours
+gap ask-human
+blocked human-present is yes, not recorded
+gap edit-file
+blocked tools has edit, recorded read, search
+blocked last-action is read-file, recorded none
+gap run-command
+blocked tools has run, recorded read, search
+blocked usage-window is inside, recorded outside
+gap send-update
+blocked tools has message, recorded read, search
+gap spawn-helper
+blocked tools has spawn, recorded read, search
+blocked usage-window is inside, recorded outside
+```
+
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/cuesheet-quiet-hours-gaps-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/cuesheet-quiet-hours-gaps-light.svg">
+    <img alt="cuesheet gaps view of the quiet-hours decision point, captured from the command above" src="docs/media/cuesheet-quiet-hours-gaps-light.svg" width="880">
 </picture>
 
 ## Scope and boundaries
@@ -93,7 +120,7 @@ These tools sit beside cuesheet in the same fleet operations group. Each one rea
 ## Docs
 
 - [How cuesheet works](docs/README.md) covers the catalogue and context formats, how the sheet and the gaps view are decided, the three commands, and the exit codes.
-- [docs/media/](docs/media/cuesheet-quiet-hours-sheet-light.svg) holds a captured run of the quiet-hours sheet command shown above.
+- [docs/media/](docs/media/cuesheet-quiet-hours-sheet-light.svg) holds captured runs of the quiet-hours sheet and [gaps](docs/media/cuesheet-quiet-hours-gaps-light.svg) commands shown above.
 - [examples/](examples/README.md) lists the committed catalogue and contexts and the output each command prints for them.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
